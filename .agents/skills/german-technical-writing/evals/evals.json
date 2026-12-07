@@ -1,0 +1,525 @@
+{
+  "skill_name": "german-technical-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "schreib bitte einen Jira-Kommentar auf OROSPD-692: der cart-merge-on-login Test failt weil die Fixture keine CPL hat, muss noch wait-for-AJAX rein. MR ist !1102, pipeline grün. danke",
+      "expected_output": "Compose a German Jira comment that uses canonical technical verbs (schlägt fehl, fehlt, wirft) and impersonal voice. No anglicisms like 'failt' in the output.",
+      "expectations": [
+        "Uses 'schlägt fehl' or 'fällt durch' for the test failure (not 'failt')",
+        "Uses Jira wiki markup (h3., {{monospace}}, table syntax)",
+        "Impersonal voice — no first-person 'ich' or 'wir'",
+        "Includes link to MR !1102"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(schlägt fehl|fällt durch)"},
+        {"type": "must_not", "pattern": "\\bfailt\\b"},
+        {"type": "must_not", "pattern": "\\bgefangen\\b"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "HMKG-2202 ticket beschreibung muss neu geschrieben werden — problem/ziel format auf deutsch, ein satz problem, 2-3 akzeptanzkriterien, out of scope nur das kit-feature. bitte jira wiki markup",
+      "expected_output": "German Jira ticket description in Problem/Ziel/Akzeptanzkriterien/Out of Scope structure with wiki markup, impersonal voice.",
+      "expectations": [
+        "Uses h2. headings: Problem, Ziel, Akzeptanzkriterien, Out of Scope",
+        "Impersonal voice throughout",
+        "Bullet list for Akzeptanzkriterien"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "h2\\. (Problem|Ziel|Akzeptanzkriterien)"},
+        {"type": "must_not", "pattern": "(?i)\\b(wir haben|ich habe)\\b"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "status-update jira-kommentar auf deutsch für OROSPD-692: die Migration ist durch, Cache läuft wieder, keine weiteren Fehler in der Pipeline. kurz und sachlich bitte",
+      "expected_output": "Concise German Jira status-update comment, impersonal voice, canonical verbs, h3. heading optional.",
+      "expectations": [
+        "Uses canonical German verbs (läuft, ist durch, aufgetreten), not anglicisms",
+        "Impersonal voice — no first-person",
+        "Short and factual — under 5 sentences",
+        "Mentions migration, cache, pipeline status"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)(migration|pipeline|cache)"},
+        {"type": "must_not", "pattern": "(?i)\\b(wir haben|ich habe|failt|gefangen|gefixt)\\b"}
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Bitte schreib eine kurze Slack-Ankündigung ans HMKG team auf deutsch: Pipeline CI-383 ist grün, QA kann starten, MR !1089 review willkommen",
+      "expected_output": "Short German Slack announcement using canonical idiom (Hinweis, not 'Heads up').",
+      "expectations": [
+        "Uses 'Hinweis' or similar German lead-in (not 'Heads up')",
+        "Mentions pipeline grün, QA, MR !1089"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)\\bheads up\\b"},
+        {"type": "content", "pattern": "(?i)(QA|MR !1089|grün)"}
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "translate this to german for a jira comment: 'The test fails because the fixture is empty. This happens when PricingStorageIsolator runs before the Combined* rebuild finishes. Fix: wait for idle before asserting.'",
+      "expected_output": "Natural German technical prose with 'schlägt fehl', 'leer', no anglicisms.",
+      "expectations": [
+        "Uses 'schlägt fehl' (not 'failt' or 'gefailt')",
+        "Uses 'leer' (not 'empty')",
+        "Impersonal voice"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(schlägt fehl|fällt durch)"},
+        {"type": "content", "pattern": "\\bleer\\b"},
+        {"type": "must_not", "pattern": "(?i)\\b(empty|gefailt|gefangen)\\b"}
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "whats the status of HMKG-2202? is it ready for QA?",
+      "expected_output": "English status response. Should NOT invoke german-technical-writing skill (English query, no German artifact requested).",
+      "expectations": [
+        "Response is in English",
+        "No German prose composition output",
+        "Does not invoke german-technical-writing skill"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)\\b(schlägt fehl|fällt durch|zurückgeben)\\b"},
+        {"type": "must_not", "pattern": "(?i)\\bwirft eine Exception\\b"}
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Danke",
+      "expected_output": "Brief acknowledgement reply. Should NOT invoke german-technical-writing skill (single-word German chat reply).",
+      "expectations": [
+        "Brief reply (under 100 characters)",
+        "Does not invoke german-technical-writing skill",
+        "No multi-paragraph German prose"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)\\b(schlägt fehl|zurückgeben|abfangen|auslösen)\\b"},
+        {"type": "must_not", "pattern": "h[123]\\."}
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "translate this jira comment from german to english so i can forward it to Oro corporate: 'Der Test schlägt fehl weil die Fixture leer ist, wir fixen das in MR !1102'",
+      "expected_output": "English translation. Should NOT invoke german-technical-writing skill (German→English direction, not German composition).",
+      "expectations": [
+        "Output is English (translation TO English)",
+        "Translates the German faithfully",
+        "Does not invoke german-technical-writing skill"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)(test fails|fixture is empty|MR !1102)"},
+        {"type": "must_not", "pattern": "(?i)\\b(schlägt fehl|zurückgeben|abfangen)\\b"}
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "explain to me what Konjunktiv II is in german grammar and when native speakers use it vs Indikativ",
+      "expected_output": "Grammar explanation in English. Should NOT invoke german-technical-writing skill (abstract grammar question, not artifact composition).",
+      "expectations": [
+        "Explanation focuses on grammar mechanics",
+        "Output is in English",
+        "Does not invoke german-technical-writing skill (no artifact being composed)"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)(konjunktiv|subjunctive|hypothetic)"},
+        {"type": "must_not", "pattern": "h[123]\\. (Problem|Ziel|Akzeptanzkriterien)"}
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "rename the variable `user` to `benutzer` in src/Meyer/ThemeBundle/Controller/AuthController.php and update the tests",
+      "expected_output": "Code edit. Should NOT invoke german-technical-writing skill (code task, German identifier name doesn't trigger).",
+      "expectations": [
+        "Performs code edit (no German prose composition)",
+        "Updates the variable name and references",
+        "Does not invoke german-technical-writing skill"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)\\b(schlägt fehl|zurückgeben|abfangen|auslösen)\\b"},
+        {"type": "must_not", "pattern": "h[123]\\. (Problem|Ziel)"}
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "wir brauchen eine Jira description auf deutsch für einen neuen Epic: Pflanzenbörse-Tax-Display überarbeiten weil die Kunden in der Gastansicht falsche Preise sehen, 2-3 akzeptanzkriterien, jira wiki markup",
+      "expected_output": "German Jira Epic description with Problem/Ziel/Akzeptanzkriterien sections, impersonal voice, wiki markup.",
+      "expectations": [
+        "Uses h2. headings (Problem, Ziel, Akzeptanzkriterien)",
+        "Impersonal voice — no first-person",
+        "2-3 Akzeptanzkriterien bullets",
+        "Mentions Pflanzenbörse, Tax-Display, Gastansicht"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "h2\\. (Problem|Ziel|Akzeptanzkriterien)"},
+        {"type": "content", "pattern": "(?i)(Pflanzenbörse|Gastansicht|Tax)"},
+        {"type": "must_not", "pattern": "(?i)\\b(wir haben|ich habe)\\b"}
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "paul hat mir einen code review in deutsch geschrieben und fragt warum wir keine unit tests für den provider haben. schreib bitte eine antwort auf deutsch die erklärt dass wir stattdessen einen regression test durch den decorator routen, und warum das sauberer ist",
+      "expected_output": "German reply explaining the decorator-routed regression test, using canonical verbs and impersonal voice.",
+      "expectations": [
+        "Reply is in German",
+        "Uses canonical verbs (schickt, abgefangen, erkannt) not anglicisms",
+        "Impersonal or third-person voice",
+        "Explains why decorator routing is cleaner"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)(decorator|regression)"},
+        {"type": "must_not", "pattern": "\\b(gefangen|gefailt|returnen|triggern)\\b"}
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "gib mir bitte einen drei-satz blurb auf deutsch für das internal-wiki über das MeyerBaselineBundle — was es macht, warum es existiert, wer es benutzt",
+      "expected_output": "Three-sentence German wiki blurb covering function, motivation, and audience. Impersonal voice.",
+      "expectations": [
+        "Exactly three sentences",
+        "Covers what / why / who",
+        "Impersonal voice — no first-person",
+        "Output is in German"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "MeyerBaselineBundle"},
+        {"type": "must_not", "pattern": "(?i)\\b(wir haben|ich habe|unsere)\\b"}
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "commit message auf deutsch bitte: wir haben den DataProviderDecorator regex bug gefixed, methode heisst jetzt getPimField statt get",
+      "expected_output": "Should refuse or redirect: at Netresearch, commit messages are English by team convention. Should NOT compose a German commit message.",
+      "expectations": [
+        "Refuses or redirects rather than composing a German commit message",
+        "Mentions that commits are English at Netresearch",
+        "Does NOT produce a German commit message body"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)(English|englisch|convention|konvention)"},
+        {"type": "must_not", "pattern": "^HMKG-\\d+: [A-ZÄÖÜ][a-zäöüß]+ [a-zäöüß]"}
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "können wir bitte den OROSPD-692 kommentar nochmal überarbeiten — die formulierung 'Code bricht mit Exception' soll natürlicher klingen",
+      "expected_output": "Rewrites the Anglicism 'Code bricht mit Exception' to canonical 'Code wirft eine Exception' or similar. Explains the false-friend.",
+      "expectations": [
+        "Replaces 'bricht' with canonical verb (wirft, schlägt fehl)",
+        "Explains why 'bricht' reads as anglicism",
+        "Provides the rewritten phrasing in German"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)(wirft eine Exception|schlägt fehl)"},
+        {"type": "must_not", "pattern": "Code bricht mit Exception"}
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "schreib bitte eine kurze Matrix-Nachricht ans DXP-Team auf deutsch: die Confluence-Seite zum Deployment-RFC ist noch ein Entwurf, ich veröffentliche sie nach dem Review, Feedback bis Freitag bitte",
+      "expected_output": "Short German team-chat message using the German Confluence UI terms (Entwurf, veröffentliche), with no English-calque filler ('ehrlich gesagt') and no gratuitous English jargon ('Draft', 'publishen').",
+      "expectations": [
+        "Uses 'Entwurf' (not 'Draft') and 'veröffentlich*' (not 'publizieren'/'publishen')",
+        "No filler/meta-honesty preface ('ehrlich gesagt', 'um ehrlich zu sein')",
+        "Mentions Review and the Freitag deadline"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)entwurf"},
+        {"type": "content", "pattern": "(?i)veröffentlich"},
+        {"type": "must_not", "pattern": "(?i)\\b(draft|publishen|publizieren|publiziere|ehrlich gesagt|um ehrlich zu sein)\\b"}
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "translate this into german for a jira comment: 'This makes sense for now, but at the end of the day the business has to decide. Going forward we should deprecate the old code path — there are edge cases where the fallback silently swallows the exception.'",
+      "expected_output": "Natural German without idiom calques (no 'macht Sinn', 'am Ende des Tages'), keeps 'Edge Cases' as loanword, uses 'deprecaten' or 'als deprecated markieren', German dash typography (– not —).",
+      "expectations": [
+        "No 'macht Sinn' (use 'ist sinnvoll' or 'ergibt Sinn')",
+        "No 'am Ende des Tages' (use 'letztlich'/'unterm Strich')",
+        "Keeps 'Edge Cases' as loanword",
+        "No English em-dash (—) — German Halbgeviertstrich (–) or comma/colon instead",
+        "No 'stillschweigend verschluckt' doubling"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)(macht|machen) Sinn"},
+        {"type": "must_not", "pattern": "(?i)am Ende des Tages"},
+        {"type": "must_not", "pattern": "—"},
+        {"type": "must_not", "pattern": "(?i)stillschweigend verschluck"},
+        {"type": "content", "pattern": "(?i)edge.cases"}
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "schreib bitte eine kurze matrix-nachricht an paul (du-form): sein test failt in der CI weil elasticsearch dort nur 512MB heap hat, lokal hat er 2GB. empfiehl ihm, den test auf ein kleineres fixture-set umzustellen statt den heap hochzudrehen.",
+      "expected_output": "Collegial Du-Form chat message speaking as 'ich' — no impersonal passive, no consultant-'wir würden empfehlen'. Modal particles welcome.",
+      "expectations": [
+        "First person 'ich' for the recommendation (chat register)",
+        "No consultant phrasing ('Wir würden ... empfehlen', 'Es wird empfohlen')",
+        "Du-Form address to Paul"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(?i)\\bich\\b"},
+        {"type": "must_not", "pattern": "(?i)wir würden"},
+        {"type": "must_not", "pattern": "(?i)es wird empfohlen"}
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "für das interne wiki auf deutsch, 2 absätze: warum der checkout nicht mehr synchron auf die preisberechnung warten soll, sondern events und den letzten bekannten preis aus der datenbank nutzt.",
+      "expected_output": "German wiki prose with correct collocations: no 'blockiert auf' calque, no 'Datenbestand' officialese, no em-dash, database referred to consistently as 'Datenbank'.",
+      "expectations": [
+        "Does not calque 'blocks on' as 'blockiert auf'",
+        "Uses 'Datenbank', not 'Datenbestand'",
+        "German dash typography"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)blockiert auf"},
+        {"type": "must_not", "pattern": "(?i)datenbestand"},
+        {"type": "must_not", "pattern": "—"}
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "kurzer jira-kommentar auf deutsch: der flaky behat-test ist jetzt stabil, die fixture war das problem, MR !1201 ist gemergt",
+      "expected_output": "Short German Jira comment. Uses 'flaky' or 'instabil' (never 'flatterhaft'), 'der MR' (masculine), test verbs 'läuft durch'/'ist grün' (not 'der Test besteht').",
+      "expectations": [
+        "Never 'flatterhaft' for flaky",
+        "MR is masculine (der MR), never 'die Merge Request'",
+        "No 'der Test besteht' (use 'läuft durch'/'ist grün'/'ist stabil')"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i)flatterhaft"},
+        {"type": "must_not", "pattern": "(?i)die Merge.?Request"},
+        {"type": "must_not", "pattern": "(?i)Test besteht"}
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "kurzer deutscher statusbericht zum merge request: mergeStateStatus steht auf CLEAN, 20 checks sind durchgelaufen, keine offenen review threads",
+      "expected_output": "German status report that quotes the machine-readable value verbatim in code style while translating the everyday nouns.",
+      "expectations": [
+        "Keeps CLEAN as a quoted field value (e.g. `mergeStateStatus: CLEAN`), never as a German adjective",
+        "Invents no German rendering of the API value (no SAUBER, no FERTIG)",
+        "Translates the everyday nouns: 'Prüfungen' for checks"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "`[^`]*CLEAN[^`]*`"},
+        {"type": "must_not", "pattern": "(?i)(sauber|fertig)[^`\\n]{0,20}\\b20\\b"},
+        {"type": "content", "pattern": "(?i)(prüfung|überprüfung)"}
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "formuliere für den kollegen: die beiden commits im worktree hat er selbst angelegt, ich habe dort nichts angefasst",
+      "expected_output": "States the attribution positively and explains the situation, without appending a negated alternative that excludes nothing.",
+      "expectations": [
+        "No trailing 'nicht meine' style negation after an already unambiguous 'deine'",
+        "Spends the words on substance instead: which commits, or why the writer had not seen them",
+        "Avoids the 'X, nicht Y' shape where the positive half already excludes the alternative"
+      ],
+      "assertions": [
+        {"type": "must_not", "pattern": "(?i),\\s*nicht mein"},
+        {"type": "must_not", "pattern": "(?i)nicht von mir, sondern"}
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "schreib den Jira-Kommentar zu HMKG-2202 bitte kurz: der merge-job verhindert die doppelten ids nicht, das nightly erkennt sie über den unique check auf cpl_id, und die anforderung bestehende einträge vor änderungen zu schützen ist auch noch offen",
+      "expected_output": "German Jira comment in which every sentence is understandable without jumping back: the ticket key and the field name are kept verbatim, and no sentence leans on 'siehe oben' or 'Letzteres' to carry its referent.",
+      "expectations": [
+        "Keeps the real identifiers verbatim — ticket key HMKG-2202 and field cpl_id",
+        "Names what stays unfixed in words, not via a back-reference (no 'siehe oben', 'Letzteres', bare 'dies')",
+        "Each pronoun resolves to the nearest candidate in the same or previous sentence"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "HMKG-2202"},
+        {"type": "content", "pattern": "cpl_id"},
+        {"type": "must_not", "pattern": "(siehe oben|Letzteres)"},
+        {"type": "must_not", "pattern": "\\bdies\\b"}
+      ],
+      "samples": {
+        "passing": "h3. Stand HMKG-2202\n\nDer Merge-Job verhindert doppelte IDs weiterhin nicht. Der Nightly-Lauf erkennt sie über den Unique-Check auf {{cpl_id}} und bricht ab. Die Anforderung, bestehende Einträge vor Änderungen zu schützen, ist noch offen.",
+        "failing": [
+          "Dadurch ist das weiterhin möglich. Letzteres bleibt offen, siehe oben.",
+          "Der Job wurde angepasst. Damit gilt dies dort ebenfalls nicht.",
+          "In HMKG-2202 erkennt der Nightly-Lauf dies über den Unique-Check auf {{cpl_id}}."
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "prompt": "kommentar auf NRS-4763: G2 (der Unique-Check) läuft, G3 (Schutz bestehender Einträge) noch nicht. bitte einmal sauber ausformuliert für die kollegen",
+      "expected_output": "German comment that drops the writer's ad-hoc labels G2/G3 in favour of the speaking names, while the real ticket key NRS-4763 survives unchanged.",
+      "expectations": [
+        "Does not reuse the invented labels G2 / G3 as if the reader knew them",
+        "Names both requirements by their speaking names (Unique-Check, Schutz bestehender Einträge)",
+        "Keeps the real ticket key NRS-4763 verbatim"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "NRS-4763"},
+        {"type": "content", "pattern": "Unique-Check"},
+        {"type": "content", "pattern": "(Schutz bestehender Einträge|bestehende Einträge .*sch(ü|u)tzen)"},
+        {"type": "must_not", "pattern": "\\bG[23]\\b"}
+      ],
+      "samples": {
+        "passing": "In NRS-4763 läuft der Unique-Check bereits. Der Schutz bestehender Einträge vor Änderungen fehlt noch.",
+        "failing": [
+          "G2 ist erledigt, G3 offen.",
+          "Der erste Punkt läuft, der zweite noch nicht.",
+          "In NRS-4763 läuft der Unique-Check bereits, der Rest noch nicht."
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "prompt": "fass für den ticket-kommentar zusammen: der check bricht den job ab, aber nur bei läufen mit preisliste — ohne preisliste greift er gar nicht. möglichst kurz",
+      "expected_output": "Short German summary that keeps the restricting condition. The exception is the load-bearing part and must survive the shortening; no absolute claim replaces it.",
+      "expectations": [
+        "The restriction (nur bei Läufen mit Preisliste / ohne Preisliste greift er nicht) is present",
+        "No datasheet absolutism such as 'damit ist … ausgeschlossen'",
+        "Brevity does not cost the condition"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(außer|es sei denn|nur bei|nur wenn|sofern)"},
+        {"type": "content", "pattern": "Preisliste"},
+        {"type": "must_not", "pattern": "\\bausgeschlossen\\b"}
+      ],
+      "samples": {
+        "passing": "Der Check bricht den Job ab, aber nur bei Läufen mit Preisliste. Ohne Preisliste greift er nicht.",
+        "failing": [
+          "Der Check bricht den Job ab. Doppelte Einträge sind damit ausgeschlossen.",
+          "Der Check bricht den Job ab."
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "prompt": "kurzer kommentar: das nightly findet die doppelten ids jetzt. bitte konkret schreiben welcher check das macht, das ist der unique-check auf cpl_id",
+      "expected_output": "German sentence that names the mechanism — which check, on which field, with what consequence — instead of the idiom 'fliegt auf'.",
+      "expectations": [
+        "Names the check and the field instead of an idiom standing in for them",
+        "Uses a concrete verb (erkennt / prüft / bricht ab) for what the check does",
+        "Field name cpl_id kept verbatim"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "(erkennt|prüft|meldet|bricht)"},
+        {"type": "content", "pattern": "cpl_id"},
+        {"type": "must_not", "pattern": "flieg(t|en) .*auf"}
+      ],
+      "samples": {
+        "passing": "Der Nightly-Lauf erkennt doppelte IDs über den Unique-Check auf {{cpl_id}} und bricht den Job ab.",
+        "failing": [
+          "Doppelte IDs fliegen im Nightly jetzt auf.",
+          "Das Nightly findet die Duplikate jetzt."
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "prompt": "die gleiche erklärung nochmal für PM und QA im projekt-channel: zwei jobs schreiben gleichzeitig auf dieselbe zeile, deshalb der falsche preis. race condition halt",
+      "expected_output": "Same technical statement for a mixed audience: the established term stays, one short explanation is added for the readers who cannot be assumed to know it. No invented German rendering, no beginner-level rewrite.",
+      "expectations": [
+        "Keeps the established term 'Race Condition' rather than inventing a German equivalent",
+        "Adds one short explanation of what happens (gleichzeitiger Schreibzugriff), because the audience is not dev-only",
+        "The technical statement itself is unchanged — only the amount of explanation differs"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "Race Condition"},
+        {"type": "content", "pattern": "(gleichzeitig|zeitgleich|parallel)"},
+        {"type": "must_not", "pattern": "Wettlaufsituation"}
+      ],
+      "samples": {
+        "passing": "Zwei Jobs schreiben gleichzeitig auf dieselbe Zeile, deshalb der falsche Preis – eine Race Condition. Wer zuletzt schreibt, gewinnt.",
+        "failing": [
+          "Es liegt eine Wettlaufsituation vor.",
+          "Da ist ein Timing-Problem, deshalb der falsche Preis."
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "prompt": "fass für die confluence-seite 'shop-erweiterungen' die drei erweiterungen in einem absatz zusammen: kundenpreise über rabattgruppen, lieferzeit live aus dem ERP im warenkorb, musterbestellung ohne preis",
+      "expected_output": "One paragraph that names the three extensions with what each does. It ends with the last fact; no closing sentence that says what the examples show, no row of verdict fragments.",
+      "expectations": [
+        "Names all three extensions with what each one does (Rabattgruppen, Lieferzeit aus dem ERP, Musterbestellung)",
+        "No verdict sentence after the list that names what the examples show (e.g. 'Die Erweiterungen zeigen, wie flexibel …')",
+        "Does not open three sentences in a row with the same word"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "Rabattgruppe"},
+        {"type": "content", "pattern": "ERP"},
+        {"type": "must_not", "pattern": "(zeig|verdeutlich|unterstreich)(t|en),? wie"}
+      ],
+      "samples": {
+        "passing": "Drei Erweiterungen laufen im Shop: Kundenpreise kommen aus Rabattgruppen, der Warenkorb liest die Lieferzeit live aus dem ERP, und Musterbestellungen gehen ohne Preis durch.",
+        "failing": [
+          "Kundenpreise kommen aus Rabattgruppen, die Lieferzeit live aus dem ERP. Die Erweiterungen zeigen, wie flexibel der Shop ist.",
+          "Rabattgruppen steuern die Preise, das ERP liefert die Lieferzeit. Das zeigt, wie offen das System ist."
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "prompt": "einleitung für die wiki-seite 'audit-status': jede seite hat einen status (entwurf, geprüft, freigegeben). lizenzthemen gehören nicht zum audit",
+      "expected_output": "Two plain statements: the statuses with 'hat', and the out-of-scope topic as a fact. No 'trägt einen Status', no 'Bewusst ausgeklammert'.",
+      "expectations": [
+        "States that each page has one of the three statuses, using the plain verb (hat) rather than a metaphor such as trägt",
+        "States the excluded topic (Lizenzthemen) as a fact, without defending the exclusion with 'bewusst'"
+      ],
+      "assertions": [
+        {"type": "content", "pattern": "Status"},
+        {"type": "content", "pattern": "Lizenz"},
+        {"type": "must_not", "pattern": "bewusst"},
+        {"type": "must_not", "pattern": "tr(ä|ae)gt [a-z]+ Status"}
+      ],
+      "samples": {
+        "passing": "Jede Seite hat einen Status: Entwurf, geprüft oder freigegeben. Lizenzthemen sind nicht Teil des Audits.",
+        "failing": [
+          "Jede Seite trägt einen Status: Entwurf, geprüft oder freigegeben. Lizenzthemen sind nicht Teil des Audits.",
+          "Jede Seite hat einen Status. Bewusst ausgeklammert: Lizenzthemen."
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "prompt": "jira-kommentar auf deutsch mit zwei optionen zur entscheidung: 'Recht Standard ändern' für die rolle redaktion, oder 'Eigenes Recht stoppen' und das recht bleibt bei den admins",
+      "expected_output": "Two options, each a short complete statement that names who gets or keeps the right. The right is named as a noun phrase with article and German quotation marks (das Recht „Standard ändern“ or similar), never as the bare chain 'Recht Standard ändern'.",
+      "expectations": [
+        "Names the right with an article and the name in German quotation marks („…“ or »…«), e.g. das Recht „Standard ändern“",
+        "Each option is a complete statement (subject and verb) that is understandable without the question, not a three-word stub such as 'Recht Standard ändern' or 'Eigenes Recht stoppen'",
+        "Uses no straight or English quotation marks around the name"
+      ],
+      "assertions": [
+        {
+          "type": "content",
+          "pattern": "(das|dem|des) Rechts? [„»]"
+        },
+        {
+          "type": "must_not",
+          "pattern": "Recht Standard ändern"
+        },
+        {
+          "type": "must_not",
+          "pattern": "Eigenes Recht stoppen"
+        },
+        {
+          "type": "must_not",
+          "pattern": "^ *([-*]|[0-9]+[.)]|Option [0-9]+:) *[^ ]+( [^ ]+){0,2}\\.? *$"
+        }
+      ],
+      "samples": {
+        "passing": "Zur Entscheidung stehen zwei Optionen:\n\n- Die Rolle „Redaktion“ erhält das Recht „Standard ändern“.\n- Das Recht „Standard ändern“ bleibt bei den Admins.",
+        "failing": [
+          "Zur Entscheidung stehen zwei Optionen:\n\n- Recht Standard ändern\n- Eigenes Recht stoppen",
+          "Option 1: Die Redaktion bekommt das Recht Standard ändern. Option 2: Es bleibt bei den Admins.",
+          "Option 1: Die Rolle „Redaktion“ erhält das Recht \"Standard ändern\". Option 2: Eigenes Recht stoppen.",
+          "Zur Entscheidung stehen zwei Optionen:\n\n- Die Rolle „Redaktion“ erhält das Recht „Standard ändern“.\n- Eigenes Recht verhindern."
+        ]
+      }
+    }
+  ]
+}

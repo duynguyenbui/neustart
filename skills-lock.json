@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "exa-search": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "a452d10d01c9fd5a8b3dd2cc3854d9afa1003f22b2f310d4c672354395cdb3e5",
+      "skillPath": "skills/exa-search/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "german-technical-writing": {
+      "commit": "476e83c4b07cef70c4e6fe41da66e8f0148e6fc0",
+      "computedHash": "89aff9de88f15f2a70b98010353ae2f39db14605dc0063cec39211181cb42f70",
+      "skillPath": "skills/german-technical-writing/SKILL.md",
+      "source": "lufox-digital/german-technical-writing-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
